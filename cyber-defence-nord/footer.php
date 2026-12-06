@@ -34,6 +34,7 @@
 		<div>
 			<h2 class="footer__title"><?php cdn_e( 'Unternehmen', 'Company' ); ?></h2>
 			<ul class="footer__list">
+				<li><a href="<?php echo esc_url( cdn_url_nordsensor() ); ?>" target="_blank" rel="noopener">NordSensor ↗</a></li>
 				<li><a href="<?php echo esc_url( cdn_url_about() ); ?>"><?php echo 'en' === cdn_lang() ? 'About us (DE)' : 'Über uns'; ?></a></li>
 				<li><a href="<?php echo esc_url( cdn_url_contact() ); ?>"><?php cdn_e( 'Kontakt', 'Contact' ); ?></a></li>
 				<li><a href="<?php echo esc_url( cdn_url_imprint() ); ?>"><?php echo 'en' === cdn_lang() ? 'Legal notice (DE)' : 'Impressum'; ?></a></li>

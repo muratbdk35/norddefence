@@ -71,3 +71,8 @@ Tema bunların çoğunu çözüyor; kalanlar WordPress panelinden yapılmalı.
 
 ## Hero silüeti (v3)
 - `inc/skyline.php` yeniden çizildi: fünf Hauptkirchen (Petri, Nikolai, Katharinen, Jacobi, Michel), Rathaus, Speicherstadt, Elbphilharmonie, Fernsehturm, Hafenkräne, Dreimast-Bark; üç katmanlı derinlik, Michel'de saat, kulede kırmızı uyarı ışığı. Altında küçük başlık yazısı. SVG, dış kaynak yok.
+
+## NordSensor
+- Ürün: https://www.nordsensor.de (Cyber Defence Nord ürünü; nächtlich, kaynaklı güvenlik açığı izleme, kritik altyapı envanteri, yalnızca izleme, Frankfurt'ta barındırılıyor). Ana sayfada 'Unser Produkt' bölümü (`#nordsensor`, Haltung ile Vorgehen arasında), footer'da link, yedek menüde 'NordSensor'. Metinler ürün sitesinden alındı; Slack/Teams 'planned' olduğu için yazılmadı.
+- Not: WordPress'te kendi menünüzü kullanıyorsanız 'NordSensor' için Özel Bağlantı ekleyin: `/#nordsensor`.
+- Datenschutz: NordSensor'a sadece harici link var (tıklanmadıkça veri aktarımı yok).

@@ -54,6 +54,37 @@
 	</div>
 </section>
 
+<section class="section product" id="nordsensor">
+	<div class="container product__grid">
+		<div class="product__copy reveal">
+			<p class="label"><?php cdn_e( 'Unser Produkt', 'Our product' ); ?></p>
+			<h2>NordSensor</h2>
+			<p class="product__lead"><?php cdn_e( 'Wissen, was Ihre Infrastruktur bedroht. Jede Nacht gleicht NordSensor öffentliche Schwachstellendaten mit den Systemen ab, die Sie tatsächlich betreiben. Das Ergebnis ist eine kurze, priorisierte Liste, und jeder Eintrag zeigt, warum er dort steht.', 'Know what threatens your infrastructure. Every night NordSensor matches public vulnerability data against the systems you actually run. The result is a short, ranked list, and every entry shows why it is there.' ); ?></p>
+			<dl class="product__facts">
+				<div><dt><?php cdn_e( 'Auf Ihre Versionen abgestimmt', 'Matched to your versions' ); ?></dt><dd><?php cdn_e( 'Jede CVE wird gegen die genau betriebene Version geprüft. Ein gepatchtes System bleibt ruhig.', 'Each CVE is checked against the exact version you run. A patched system stays quiet.' ); ?></dd></div>
+				<div><dt><?php cdn_e( 'Nachvollziehbar bewertet', 'Transparent scoring' ); ?></dt><dd><?php cdn_e( 'Schweregrad, Ausnutzung und die Kritikalität Ihrer Systeme ergeben einen offenen Score.', "Severity, exploitation and your asset's criticality combine into an open score." ); ?></dd></div>
+				<div><dt><?php cdn_e( 'Mit Quellen belegt', 'Backed by sources' ); ?></dt><dd><?php cdn_e( 'Jeder Fund verweist auf den öffentlichen Eintrag, aus dem er stammt.', 'Every finding links to the public record it comes from.' ); ?></dd></div>
+				<div><dt><?php cdn_e( 'Nur beobachten', 'Monitor only' ); ?></dt><dd><?php cdn_e( 'Die Anwendung greift nie auf Ihre Systeme zu. Die Daten liegen in Frankfurt.', 'The app never touches your systems. Your data is hosted in Frankfurt.' ); ?></dd></div>
+			</dl>
+			<div class="product__actions">
+				<a class="btn btn--primary btn--lg" href="<?php echo esc_url( cdn_url_nordsensor() ); ?>" target="_blank" rel="noopener"><?php cdn_e( 'NordSensor ansehen', 'Visit NordSensor' ); ?> <span class="ext"><?php echo cdn_icon( 'arrow', 18 ); // phpcs:ignore ?></span></a>
+				<a class="link-arrow" href="<?php echo esc_url( cdn_url_nordsensor( '#contact' ) ); ?>" target="_blank" rel="noopener"><?php cdn_e( 'Zugang anfragen', 'Request access' ); ?></a>
+			</div>
+			<p class="product__note"><?php cdn_e( 'Der Einstieg erfolgt mit einer einfachen CSV-Datei Ihres Bestands. Es müssen keine Agenten installiert werden.', 'Getting started takes a simple CSV of your inventory. No agents to install.' ); ?></p>
+		</div>
+		<figure class="product__card reveal" aria-label="<?php cdn_e( 'Beispielansicht von NordSensor', 'Example view of NordSensor' ); ?>">
+			<div class="pc__bar"><span>NordSensor</span><span><?php cdn_e( 'Heute zu prüfen', 'Needs attention today' ); ?></span></div>
+			<ul class="pc__list">
+				<li><span class="pc__score pc__score--hi">87</span><div><strong>VPN Gateway</strong><span>CVE-2024-21762</span></div><em><?php cdn_e( 'Wird ausgenutzt', 'Exploited' ); ?></em></li>
+				<li><span class="pc__score pc__score--hi">80</span><div><strong>Public Web Server</strong><span>CVE-2024-38475</span></div><em><?php cdn_e( 'Wird ausgenutzt', 'Exploited' ); ?></em></li>
+				<li><span class="pc__score">67</span><div><strong>Backup Server</strong><span>CVE-2024-40711</span></div><em><?php cdn_e( 'Wird ausgenutzt', 'Exploited' ); ?></em></li>
+				<li class="pc__muted"><span class="pc__score pc__score--q">?</span><div><strong>SAP S/4HANA 2022</strong><span><?php cdn_e( 'Versionen nicht vergleichbar', 'Versions not comparable' ); ?></span></div><em><?php cdn_e( 'Prüfung durch Analyst', 'Analyst review' ); ?></em></li>
+			</ul>
+			<figcaption><?php cdn_e( 'Beispiel mit Demo-Daten. Echte, öffentliche Schwachstellendaten, synthetischer Bestand.', 'Example with demo data. Real public vulnerability data, synthetic inventory.' ); ?></figcaption>
+		</figure>
+	</div>
+</section>
+
 <section class="section process">
 	<div class="container">
 		<p class="label label--light reveal"><?php cdn_e( 'Vorgehen', 'Process' ); ?></p>

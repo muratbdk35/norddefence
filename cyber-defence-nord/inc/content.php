@@ -164,3 +164,7 @@ function cdn_services_en() {
 		),
 	);
 }
+
+function cdn_url_nordsensor( $anchor = '' ) {
+	return 'https://www.nordsensor.de/' . $anchor;
+}

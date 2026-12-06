@@ -62,6 +62,7 @@ function cdn_menu_fallback() {
 	$items = array(
 		cdn_t( 'Start', 'Home' )         => cdn_url_home(),
 		cdn_t( 'Leistungen', 'Services' ) => cdn_url_services(),
+		'NordSensor'                      => cdn_url_home() . '#nordsensor',
 		cdn_t( 'Über uns', 'About us (DE)' ) => cdn_url_about(),
 		cdn_t( 'Kontakt', 'Contact' )    => cdn_url_contact(),
 	);
