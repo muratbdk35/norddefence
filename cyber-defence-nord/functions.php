@@ -79,7 +79,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 	$wp_customize->add_section( 'cdn_contact', array( 'title' => 'Kontaktdaten (Cyber Defence Nord)', 'priority' => 30 ) );
 	$fields = array(
 		'email'     => array( 'E-Mail (Anzeige)', 'sanitize_email' ),
-		'recipient' => array( 'Empfänger für Kontaktformular (leer = Admin-E-Mail)', 'sanitize_email' ),
+		'recipient' => array( 'Empfänger für Kontaktformular (leer = angezeigte E-Mail)', 'sanitize_email' ),
 		'address'   => array( 'Anschrift (z. B. Straße, PLZ Hamburg)', 'sanitize_text_field' ),
 		'linkedin'  => array( 'LinkedIn-URL', 'esc_url_raw' ),
 	);
@@ -254,7 +254,7 @@ function cdn_handle_contact() {
 		cdn_contact_redirect( 'missing' );
 	}
 
-	$to = cdn_contact( 'recipient' ) ?: get_option( 'admin_email' );
+	$to = cdn_contact( 'recipient' ) ?: ( cdn_contact( 'email' ) ?: get_option( 'admin_email' ) );
 	$body = "Neue Anfrage über cyberdefencenord.de\n\n"
 		. "Name: $name\nE-Mail: $email\nFirma: $company\nTelefon: $phone\nThema: $topic\n\n"
 		. "Nachricht:\n$message\n";
