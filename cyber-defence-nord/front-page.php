@@ -54,6 +54,33 @@
 	</div>
 </section>
 
+<?php $dora = cdn_media_url( 'cdn_video_dora' ); if ( $dora ) : $poster = cdn_media_url( 'cdn_video_dora_poster' ) ?: get_template_directory_uri() . '/assets/img/dora-poster.webp'; ?>
+<section class="section video" id="dora">
+	<div class="container video__grid">
+		<div class="video__copy reveal">
+			<p class="label label--light"><?php cdn_e( 'Wissen', 'Insight' ); ?></p>
+			<h2><?php cdn_e( 'DORA in vier Minuten', 'DORA in four minutes' ); ?></h2>
+			<p class="video__lead"><?php cdn_e( 'Wie Business Continuity nach DORA aussieht: von der IKT-Leitlinie über Wiederherstellungsziele und Tests bis zum Umgang mit Drittdienstleistern. Ein kompakter Überblick als Erklärvideo.', 'What business continuity under DORA looks like: from the ICT policy through recovery objectives and testing to dealing with third-party providers. A compact overview as an explainer video.' ); ?></p>
+			<p class="video__note"><?php cdn_e( 'Allgemeine Orientierung, keine Rechtsberatung. Das Video ist auf Deutsch.', 'General orientation, not legal advice. The video is in German.' ); ?></p>
+			<a class="btn btn--light btn--lg" href="<?php echo esc_url( cdn_url_contact() ); ?>"><?php cdn_e( 'Fragen dazu? Sprechen Sie uns an', 'Questions? Talk to us' ); ?> <?php echo cdn_icon( 'arrow', 18 ); // phpcs:ignore ?></a>
+		</div>
+		<div class="video__player reveal" data-vplayer>
+			<div class="vframe">
+				<video controls preload="metadata" playsinline poster="<?php echo esc_url( $poster ); ?>" aria-label="<?php echo esc_attr( cdn_t( 'Erklärvideo: DORA und Business Continuity', 'Explainer video: DORA and business continuity' ) ); ?>">
+					<source src="<?php echo esc_url( $dora ); ?>" type="video/mp4">
+					<?php cdn_e( 'Ihr Browser kann dieses Video nicht abspielen.', 'Your browser cannot play this video.' ); ?>
+				</video>
+			</div>
+			<ol class="vchap" aria-label="<?php echo esc_attr( cdn_t( 'Kapitel', 'Chapters' ) ); ?>">
+				<?php foreach ( cdn_dora_chapters() as $c ) : ?>
+					<li><button type="button" data-t="<?php echo (int) $c[0]; ?>"><span><?php echo esc_html( sprintf( '%d:%02d', intdiv( $c[0], 60 ), $c[0] % 60 ) ); ?></span> <?php echo esc_html( cdn_t( $c[1], $c[2] ) ); ?></button></li>
+				<?php endforeach; ?>
+			</ol>
+		</div>
+	</div>
+</section>
+<?php endif; ?>
+
 <section class="section product" id="nordsensor">
 	<div class="container product__grid">
 		<div class="product__copy reveal">

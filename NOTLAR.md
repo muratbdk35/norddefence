@@ -76,3 +76,7 @@ Tema bunların çoğunu çözüyor; kalanlar WordPress panelinden yapılmalı.
 - Ürün: https://www.nordsensor.de (Cyber Defence Nord ürünü; nächtlich, kaynaklı güvenlik açığı izleme, kritik altyapı envanteri, yalnızca izleme, Frankfurt'ta barındırılıyor). Ana sayfada 'Unser Produkt' bölümü (`#nordsensor`, Haltung ile Vorgehen arasında), footer'da link, yedek menüde 'NordSensor'. Metinler ürün sitesinden alındı; Slack/Teams 'planned' olduğu için yazılmadı.
 - Not: WordPress'te kendi menünüzü kullanıyorsanız 'NordSensor' için Özel Bağlantı ekleyin: `/#nordsensor`.
 - Datenschutz: NordSensor'a sadece harici link var (tıklanmadıkça veri aktarımı yok).
+
+## DORA-Erklärvideo
+- Video (4:22, Almanca, 1280x720) tema paketinde DEĞİL; Medienbibliothek'e yüklenir, *Customizer → Medien → Erklärvideo DORA* ile seçilir. Seçilmezse bölüm gizli. Poster temada (`assets/img/dora-poster.webp`). Bölüm ana sayfada Haltung ile NordSensor arasında (`#dora`), 13 kapitel butonu (`cdn_dora_chapters()` in `inc/content.php`; süreler slayt kareleriyle çıkarıldı, ±3 sn). Optimize dosya: video kopyalandı, ses 48 kHz/112k AAC, faststart.
+- Altyazı (WebVTT) yok; erişilebilirlik için eklenebilir.

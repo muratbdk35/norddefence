@@ -107,6 +107,27 @@ p{margin:0 0 1em}
 .process__list span{display:block;font-family:var(--serif);font-size:clamp(3rem,6vw,5rem);line-height:1;color:rgba(255,255,255,.18);margin-bottom:.4rem}
 .process__list h3{color:#fff}.process__list p{margin:0}
 
+/* Erklärvideo */
+.video{background:var(--deep);color:rgba(255,255,255,.82)}
+.video h2{color:#fff}
+.video__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:start}
+.video__copy{grid-column:1/5}
+.video__lead{font-size:1.05rem;color:rgba(255,255,255,.78)}
+.video__note{font-size:.85rem;color:rgba(255,255,255,.55);margin-bottom:1.6rem}
+.video__player{grid-column:5/13}
+.vframe{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line-d);box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+.vchap{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.vchap button{font:inherit;font-size:.8rem;line-height:1.2;color:rgba(255,255,255,.75);background:transparent;border:1px solid var(--line-d);padding:.45rem .7rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.vchap button span{color:#f0a08f;font-variant-numeric:tabular-nums;margin-right:.3em}
+.vchap button:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.vchap button.is-active{background:rgba(255,255,255,.08);border-color:#f0a08f;color:#fff}
+.vchap button:focus-visible{outline:2px solid #f0a08f;outline-offset:2px}
+@media(max-width:980px){
+  .video__grid{display:block}
+  .video__player{margin-top:36px}
+}
+
 /* Produkt: NordSensor */
 .product{background:var(--paper-2);border-block:1px solid var(--line)}
 .product__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:start}

@@ -168,3 +168,32 @@ function cdn_services_en() {
 function cdn_url_nordsensor( $anchor = '' ) {
 	return 'https://www.nordsensor.de/' . $anchor;
 }
+
+/** URL einer im Customizer gewählten Mediendatei (ID oder URL). */
+function cdn_media_url( $key ) {
+	$v = get_theme_mod( $key, '' );
+	if ( is_numeric( $v ) && (int) $v > 0 ) {
+		$u = wp_get_attachment_url( (int) $v );
+		return $u ? $u : '';
+	}
+	return is_string( $v ) ? $v : '';
+}
+
+/** Kapitelmarken des DORA-Erklärvideos (Sekunden). */
+function cdn_dora_chapters() {
+	return array(
+		array( 0, 'Einführung', 'Introduction' ),
+		array( 8, 'Die fünf Säulen', 'The five pillars' ),
+		array( 20, 'Wer muss DORA erfüllen?', 'Who must comply?' ),
+		array( 32, 'Governance und Leitlinie', 'Governance and policy' ),
+		array( 74, 'Business-Impact-Analyse', 'Business impact analysis' ),
+		array( 86, 'RTO und RPO', 'RTO and RPO' ),
+		array( 104, 'Reaktion und Szenarien', 'Response and scenarios' ),
+		array( 132, 'Datensicherung und Redundanz', 'Backup and redundancy' ),
+		array( 157, 'Testen und Lernen', 'Testing and learning' ),
+		array( 187, 'Krisenmanagement', 'Crisis management' ),
+		array( 199, 'Drittdienstleister und Exit', 'Third-party providers and exit' ),
+		array( 217, 'Eine Störung Schritt für Schritt', 'A disruption step by step' ),
+		array( 229, 'In sieben Schritten zur Umsetzung', 'Seven steps to implementation' ),
+	);
+}

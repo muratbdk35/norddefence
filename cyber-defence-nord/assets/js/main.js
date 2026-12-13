@@ -75,4 +75,24 @@
       }
     }
   }
+  // Erklärvideo: Kapitelsprünge und aktives Kapitel
+  document.querySelectorAll('[data-vplayer]').forEach(function (box) {
+    var v = box.querySelector('video');
+    var btns = [].slice.call(box.querySelectorAll('.vchap button'));
+    if (!v || !btns.length) { return; }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = parseFloat(b.getAttribute('data-t')) || 0;
+        var go = function () { v.currentTime = t; v.play().catch(function () {}); };
+        if (v.readyState < 1) { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); } else { go(); }
+      });
+    });
+    var mark = function () {
+      var i = 0, k;
+      for (k = 0; k < btns.length; k++) { if (v.currentTime + 0.4 >= parseFloat(btns[k].getAttribute('data-t'))) { i = k; } }
+      btns.forEach(function (b, n) { b.classList.toggle('is-active', n === i && v.currentTime > 0); });
+    };
+    v.addEventListener('timeupdate', mark);
+    v.addEventListener('seeked', mark);
+  });
 })();

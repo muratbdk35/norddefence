@@ -76,6 +76,21 @@ function cdn_menu_fallback() {
 /* ----------------------------------------------------------- Customizer */
 
 add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize ) {
+	$wp_customize->add_section( 'cdn_media', array( 'title' => 'Medien (Cyber Defence Nord)', 'priority' => 31 ) );
+	$wp_customize->add_setting( 'cdn_video_dora', array( 'default' => '', 'sanitize_callback' => 'cdn_sanitize_media' ) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'cdn_video_dora', array(
+		'label'       => 'Erklärvideo DORA (MP4)',
+		'description' => 'Video aus der Mediathek wählen. Ohne Video wird der Bereich auf der Startseite ausgeblendet.',
+		'section'     => 'cdn_media',
+		'mime_type'   => 'video',
+	) ) );
+	$wp_customize->add_setting( 'cdn_video_dora_poster', array( 'default' => '', 'sanitize_callback' => 'cdn_sanitize_media' ) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'cdn_video_dora_poster', array(
+		'label'       => 'Vorschaubild (optional)',
+		'description' => 'Leer = mitgeliefertes Vorschaubild.',
+		'section'     => 'cdn_media',
+		'mime_type'   => 'image',
+	) ) );
 	$wp_customize->add_section( 'cdn_contact', array( 'title' => 'Kontaktdaten (Cyber Defence Nord)', 'priority' => 30 ) );
 	$fields = array(
 		'email'     => array( 'E-Mail (Anzeige)', 'sanitize_email' ),
@@ -349,3 +364,8 @@ add_filter( 'wp_editor_set_quality', fn() => 80 );
 add_filter( 'big_image_size_threshold', fn() => 2000 );
 
 // Browser-Caching-Hinweis für statische Theme-Dateien (falls der Server keinen setzt) ist Sache der .htaccess – siehe README.
+
+/** Mediathek-Auswahl (Anhangs-ID) oder URL bereinigen. */
+function cdn_sanitize_media( $value ) {
+	return is_numeric( $value ) ? absint( $value ) : esc_url_raw( (string) $value );
+}
