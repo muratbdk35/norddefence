@@ -80,3 +80,7 @@ Tema bunların çoğunu çözüyor; kalanlar WordPress panelinden yapılmalı.
 ## DORA-Erklärvideo
 - Video (4:22, Almanca, 1280x720) tema paketinde DEĞİL; Medienbibliothek'e yüklenir, *Customizer → Medien → Erklärvideo DORA* ile seçilir. Seçilmezse bölüm gizli. Poster temada (`assets/img/dora-poster.webp`). Bölüm ana sayfada Haltung ile NordSensor arasında (`#dora`), 13 kapitel butonu (`cdn_dora_chapters()` in `inc/content.php`; süreler slayt kareleriyle çıkarıldı, ±3 sn). Optimize dosya: video kopyalandı, ses 48 kHz/112k AAC, faststart.
 - Altyazı (WebVTT) yok; erişilebilirlik için eklenebilir.
+
+## Leistungen-Kurzvideos (7 adet, ~40 sn, Almanca)
+- Dosya adları: `cdn-cloud.mp4`, `cdn-penetration.mp4`, `cdn-siem.mp4`, `cdn-threat.mp4`, `cdn-isms.mp4`, `cdn-nis2.mp4`, `cdn-audit.mp4`. Medienbibliothek'e **aynı adla** yüklenince Leistungen sayfasında ilgili hizmetin yanında otomatik görünür (`cdn_service_video()` in `inc/content.php`; ek ayar yok). Posterler temada (`assets/img/video-<id>.webp`). Videolar tema zip'inde DEĞİL (repoda da yok).
+- Yüklemeden önce video dosyaları `-c copy -movflags +faststart` ile hazırlandı (içerik değişmedi).

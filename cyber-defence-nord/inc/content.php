@@ -197,3 +197,49 @@ function cdn_dora_chapters() {
 		array( 229, 'In sieben Schritten zur Umsetzung', 'Seven steps to implementation' ),
 	);
 }
+
+/**
+ * Erklärvideo einer Leistung. Wird automatisch gefunden: in der Mediathek eine Datei
+ * "cdn-<id>.mp4" hochladen (z. B. cdn-cloud.mp4). Vorschaubild liegt im Theme.
+ */
+function cdn_service_video( $id ) {
+	$key = 'cdn_sv_' . $id;
+	$url = get_transient( $key );
+	if ( false === $url ) {
+		$url = '';
+		$q   = get_posts( array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'post_name__in'  => array( 'cdn-' . $id, 'cdn-' . $id . '-2', 'cdn-' . $id . '-3' ),
+			'post_mime_type' => 'video',
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'numberposts'    => 1,
+		) );
+		if ( $q ) {
+			$u   = wp_get_attachment_url( $q[0]->ID );
+			$url = $u ? $u : '';
+		}
+		set_transient( $key, $url, $url ? DAY_IN_SECONDS : 10 * MINUTE_IN_SECONDS );
+	}
+	if ( ! $url ) {
+		return null;
+	}
+	$poster_file = get_template_directory() . '/assets/img/video-' . $id . '.webp';
+	return array(
+		'url'    => $url,
+		'poster' => file_exists( $poster_file ) ? get_template_directory_uri() . '/assets/img/video-' . $id . '.webp' : '',
+	);
+}
+
+// Zwischenspeicher leeren, wenn Mediendateien hinzukommen oder wegfallen.
+add_action( 'add_attachment', function () {
+	foreach ( array( 'cloud', 'penetration', 'siem', 'threat', 'isms', 'nis2', 'audit' ) as $id ) {
+		delete_transient( 'cdn_sv_' . $id );
+	}
+} );
+add_action( 'delete_attachment', function () {
+	foreach ( array( 'cloud', 'penetration', 'siem', 'threat', 'isms', 'nis2', 'audit' ) as $id ) {
+		delete_transient( 'cdn_sv_' . $id );
+	}
+} );
