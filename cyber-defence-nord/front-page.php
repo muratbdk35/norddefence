@@ -30,7 +30,7 @@
 					<a class="index__row" href="<?php echo esc_url( cdn_url_services() . '#' . $s['id'] ); ?>">
 						<span class="index__n"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 						<span class="index__title"><?php echo esc_html( $s['title'] ); ?></span>
-						<span class="index__text"><?php echo esc_html( $s['short'] ); ?></span>
+						<span class="index__text"><?php echo esc_html( $s['short'] ); ?><?php if ( cdn_service_video( $s['id'] ) ) : ?> <span class="index__tag"><?php cdn_e( 'Kurzvideo ansehen', 'Watch short video' ); ?></span><?php endif; ?></span>
 						<span class="index__go" aria-hidden="true"><?php echo cdn_icon( 'arrow', 22 ); // phpcs:ignore ?></span>
 					</a>
 				</li>

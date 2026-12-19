@@ -84,3 +84,4 @@ Tema bunların çoğunu çözüyor; kalanlar WordPress panelinden yapılmalı.
 ## Leistungen-Kurzvideos (7 adet, ~40 sn, Almanca)
 - Dosya adları: `cdn-cloud.mp4`, `cdn-penetration.mp4`, `cdn-siem.mp4`, `cdn-threat.mp4`, `cdn-isms.mp4`, `cdn-nis2.mp4`, `cdn-audit.mp4`. Medienbibliothek'e **aynı adla** yüklenince Leistungen sayfasında ilgili hizmetin yanında otomatik görünür (`cdn_service_video()` in `inc/content.php`; ek ayar yok). Posterler temada (`assets/img/video-<id>.webp`). Videolar tema zip'inde DEĞİL (repoda da yok).
 - Yüklemeden önce video dosyaları `-c copy -movflags +faststart` ile hazırlandı (içerik değişmedi).
+- Ana sayfadaki hizmet listesinde, videosu yüklenmiş her hizmetin altında '▶ Kurzvideo ansehen' etiketi görünür (satır zaten Leistungen#id'ye gider). Video yüklenmemişse etiket çıkmaz.
